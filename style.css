@@ -36,7 +36,8 @@ nav li a {
 }
 
 .buss-card { 
-    margin-bottom: 5rem;
+    margin-bottom: 10rem;
+    margin-right: 5rem;
     position: relative;
     rotate: -4deg;
 }
@@ -97,4 +98,62 @@ p {
     position: absolute;
     top: 15rem;
     left: 10rem;
+}
+
+.me { 
+    position: absolute;
+    width: 12rem;
+    z-index: 1;
+    top: 11rem;
+    left: 25rem;
+    rotate: 8deg;
+    box-shadow: -2px 1px 5px rgba(0, 0, 0, 40%);
+    transform-origin: 65% 0;
+    animation: sway-photo 4s ease-in-out infinite;
+}
+
+.paper-clip { 
+    position: absolute;
+    z-index: 2;
+    width: 4rem;
+    top: 9.2rem;
+    left: 29rem;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 60%));
+}
+
+@keyframes sway-photo {
+    0%, 100% { rotate: -6deg; }
+    50%      { rotate: 6deg; }
+}
+
+.me:hover { 
+    animation-play-state: paused;
+}
+
+.face-card {
+    transition: scale 0.3s ease;
+}
+
+.face-card .card {
+    transition: box-shadow 0.3s ease;
+}
+
+.face-card:hover {
+    animation-play-state: paused;
+    scale: 1.02;
+}
+
+.face-card:hover .card {
+    box-shadow: -6px 6px 15px rgba(0, 0, 0, 0.30);
+}
+
+.star {
+    transition:
+        rotate 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+        scale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.face-card:hover .star {
+    rotate: 10deg;
+    scale: 1.08;
 }
