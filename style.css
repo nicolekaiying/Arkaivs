@@ -17,7 +17,7 @@ body {
 }
 
 nav { 
-    margin: 1.5rem 0 1.5rem 0;
+    margin: 2rem 0 1.5rem 0;
 }
 
 nav ul { 
@@ -36,10 +36,9 @@ nav li a {
 }
 
 .buss-card { 
-    margin-bottom: 10rem;
+    margin-bottom: 5rem;
     margin-right: 5rem;
     position: relative;
-    rotate: -4deg;
 }
 
 .card { 
@@ -59,14 +58,14 @@ nav li a {
 .star { 
     position: absolute;
     width: 23rem;
-    z-index: 1;
+    z-index: 0;
     bottom: 3rem;
     left: 11rem;
 }
 
 p { 
     font-family: 'Syne Mono', 'Monospace';
-    color: rgba(0, 0, 0, 0.502);
+    color: rgba(0, 0, 0, 0.643);
     font-size: 0.9rem;
 }
 
@@ -104,26 +103,28 @@ p {
     position: absolute;
     width: 12rem;
     z-index: 1;
-    top: 11rem;
+    top: 1rem;
     left: 25rem;
-    rotate: 8deg;
+    rotate: -15deg;
     box-shadow: -2px 1px 5px rgba(0, 0, 0, 40%);
-    transform-origin: 65% 0;
+    transform-origin: 30% 0;
     animation: sway-photo 4s ease-in-out infinite;
+    transition: scale 0.3s ease, filter 0.3s ease;
 }
 
 .paper-clip { 
     position: absolute;
-    z-index: 2;
-    width: 4rem;
-    top: 9.2rem;
-    left: 29rem;
+    z-index: 4;
+    width: 6rem;
+    top: -1.2rem;
+    left: 26rem;
     filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 60%));
+    transition: scale 0.2s ease;
 }
 
 @keyframes sway-photo {
-    0%, 100% { rotate: -6deg; }
-    50%      { rotate: 6deg; }
+    0%, 100% { rotate: -8deg; }
+    50%      { rotate: 2deg; }
 }
 
 .me:hover { 
@@ -131,6 +132,7 @@ p {
 }
 
 .face-card {
+    position: relative;
     transition: scale 0.3s ease;
 }
 
@@ -140,7 +142,8 @@ p {
 
 .face-card:hover {
     animation-play-state: paused;
-    scale: 1.02;
+    scale: 1.01;
+    z-index: 3;  
 }
 
 .face-card:hover .card {
@@ -156,4 +159,13 @@ p {
 .face-card:hover .star {
     rotate: 10deg;
     scale: 1.08;
+}
+
+.face-card:hover ~ .me {
+    scale: 0.95;
+    filter: brightness(0.94);
+}
+
+.face-card:hover ~ .paper-clip {
+    scale: 1.04;
 }
