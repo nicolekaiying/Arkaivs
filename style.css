@@ -95,7 +95,7 @@ nav li a {
     width: 8rem;
     top: 32rem;
     left: 24rem;
-    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 60%));
+    filter: drop-shadow(4px -2px 1.5px rgba(0, 0, 0, 60%));
         transition:
             scale 0.4s ease,
             z-index 0s 0.2s;
@@ -147,7 +147,9 @@ p {
     box-shadow: -2px 1px 5px rgba(0, 0, 0, 40%);
     transform-origin: 70% 0;
     animation: sway-photo 4s ease-in-out infinite;
-    transition: scale 0.3s ease, filter 0.3s ease;
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
 }
 
 .image2 { 
@@ -158,11 +160,6 @@ p {
     filter: drop-shadow(1px 1px 4px rgba(0, 0, 0, 60%));
 }
 
-.image2:hover { 
-    z-index: 1;
-}
-
-
 .paper-clip { 
     position: absolute;
     z-index: 4;
@@ -171,6 +168,21 @@ p {
     left: 19rem;
     filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 70%));
     transition: scale 0.2s ease;
+}
+
+.sen { 
+    top: 26rem;
+    left: 3rem;
+    position: absolute;
+    width: 4rem;
+    filter: drop-shadow(4px -2px 1.5px rgba(0, 0, 0, 60%));
+        transition:
+            scale 0.4s ease,
+            z-index 0s 0.2s;
+}
+
+.face-card:hover ~.sen { 
+    scale: 0.95;
 }
 
 .second-screen { 
