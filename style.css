@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne+Mono&display=swap');
 
+html {
+    scrollbar-width: none;        /* Chrome, Edge, Firefox */
+}
+
 * { 
     margin: 0;
     padding: 0;
@@ -18,6 +22,7 @@ body {
 
 nav { 
     margin: 2rem 0 1.5rem 0;
+
 }
 
 nav ul { 
@@ -36,13 +41,11 @@ nav li a {
 }
 
 .buss-card { 
-    margin-bottom: 5rem;
-    margin-right: 5rem;
     position: relative;
 }
 
 .card { 
-    width: 32rem;
+    width: 27rem;
     box-shadow: -1px 3px 5px rgba(0, 0, 0, 30%);
     display: block;
 }
@@ -53,14 +56,49 @@ nav li a {
     justify-content: center;
     align-items: center;
     background-color: none;
+    position: relative;
+
+}
+
+.face-card { 
+    position: relative;
+    top: 23rem;
+    left: 4rem;
+    rotate: 3deg;
+    width: fit-content;
+}
+
+.tin { 
+    position: relative;
+    display: block;
+    width: 35rem;
+    z-index: -1;
+    margin-top: -18rem;
+    left: -0.1rem;
+}
+
+.tin-wrap { 
+    position: relative;
 }
 
 .star { 
     position: absolute;
-    width: 23rem;
+    width: 20rem;
     z-index: 0;
     bottom: 3rem;
-    left: 11rem;
+    left: 10rem;
+    pointer-events: none;
+}
+
+.coin { 
+    position: absolute;
+    width: 8rem;
+    top: 32rem;
+    left: 24rem;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 60%));
+        transition:
+            scale 0.4s ease,
+            z-index 0s 0.2s;
 }
 
 p { 
@@ -71,55 +109,73 @@ p {
 
 .nn { 
     position: absolute;
-    top: 4.5rem;
-    left: 8rem;
+    top: 3rem;
+    left: 4rem;
 }
 
 .buk { 
     position: absolute;
-    top: 6rem;
-    left: 11rem;
+    top: 4.5rem;
+    left: 7rem;
 }
 
 .klmy { 
     position: absolute;
-    top: 9rem;
+    top: 8rem;
     left: 3rem;
 }
 
 .fswd { 
     position: absolute;
-    top: 11rem;
+    top: 9rem;
     left: 13rem;
 }
 
 .email { 
     position: absolute;
-    top: 15rem;
-    left: 10rem;
+    top: 13rem;
+    left: 8rem;
 }
 
 .me { 
     position: absolute;
-    width: 12rem;
+    width: 11rem;
     z-index: 1;
-    top: 1rem;
-    left: 25rem;
-    rotate: -15deg;
+    top: 2.5rem;
+    left: 14rem;
+    rotate: -10deg;
     box-shadow: -2px 1px 5px rgba(0, 0, 0, 40%);
-    transform-origin: 30% 0;
+    transform-origin: 70% 0;
     animation: sway-photo 4s ease-in-out infinite;
     transition: scale 0.3s ease, filter 0.3s ease;
 }
 
+.image2 { 
+    width: 18rem;
+    position: absolute;
+    top: 1.5rem;
+    left: 8.5rem;
+    filter: drop-shadow(1px 1px 4px rgba(0, 0, 0, 60%));
+}
+
+.image2:hover { 
+    z-index: 1;
+}
+
+
 .paper-clip { 
     position: absolute;
     z-index: 4;
-    width: 6rem;
-    top: -1.2rem;
-    left: 26rem;
-    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 60%));
+    width: 4rem;
+    top: 0.9rem;
+    left: 19rem;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 70%));
     transition: scale 0.2s ease;
+}
+
+.second-screen { 
+    min-height: 100vh;
+    background-color: blueviolet;
 }
 
 @keyframes sway-photo {
@@ -161,11 +217,7 @@ p {
     scale: 1.08;
 }
 
-.face-card:hover ~ .me {
-    scale: 0.95;
-    filter: brightness(0.94);
-}
-
-.face-card:hover ~ .paper-clip {
-    scale: 1.04;
+.face-card:hover ~.coin { 
+    scale: 0.97;
+    z-index: 1;
 }
