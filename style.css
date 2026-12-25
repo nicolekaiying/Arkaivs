@@ -1,80 +1,84 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne+Mono&display=swap');
 
-html {
-    scrollbar-width: none;        /* Chrome, Edge, Firefox */
-}
 
-* { 
+/* --- BASE --- */
+
+* {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;  
-    font-family: 'Syne Mono', 'Monospace';
+    box-sizing: border-box;
+    font-family: 'Syne Mono', monospace;
+}
+
+html {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
 }
 
 body {
     background-color: #FDF9EA;
-
 }
 
-.first-screen { 
+a {
+    color: black;
+}
+
+p {
+    color: rgba(0, 0, 0, 0.643);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* --- LANDING PAGE --- */
+
+.first-screen {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-nav { 
-    margin: 2rem 0 1.5rem 0;
-
-}
-
-a { 
-    color: black;
-}
-
-nav ul { 
-    display: flex;
-    gap: 1.2rem 3rem;
-    font-size: 0.9rem;
-    list-style: none;
-    justify-content: center; 
-}
-
-nav li a { 
-    text-decoration: none;
-    color: black;
-    text-transform: uppercase;
-    
-}
-
-.buss-card { 
-    position: relative;
-}
-
-.card { 
-    width: 27rem;
-    box-shadow: -1px 3px 5px rgba(0, 0, 0, 30%);
-    display: block;
-}
-
-.card-image { 
+.card-image {
     flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: none;
     position: relative;
-
 }
 
-.face-card { 
+.tin-wrap {
+    margin-top: 2rem;
     position: relative;
-    top: 23rem;
-    left: 4rem;
-    rotate: 3deg;
-    width: fit-content;
 }
 
-.tin { 
+.buss-card {
+    position: relative;
+}
+
+/* --- LANDING PAGE: NAVBAR --- */
+
+.projects,
+.about,
+.contact {
+    position: absolute;
+    font-size: 0.8rem;
+}
+
+.projects { right: -9rem;   top: 17rem; }
+.about    { right: -12rem;  top: 19rem; }
+.contact  { right: -6.5rem; top: 21rem; }
+
+a h1 {
+    color: rgba(0, 0, 0, 0.739);
+    transition: color 0.2s ease;
+}
+
+a h1:hover {
+    color: rgb(109, 1, 1);
+}
+
+/* --- LANDING PAGE: TIN --- */
+
+.tin {
     position: relative;
     display: block;
     width: 35rem;
@@ -84,71 +88,35 @@ nav li a {
     filter: drop-shadow(-8px -3px 8px rgba(0, 0, 0, 35%));
 }
 
-.tin-wrap { 
-    margin-top: 2rem;
-    position: relative;
-}
-
-.star { 
+.image2 {
     position: absolute;
-    width: 20rem;
-    z-index: 0;
-    bottom: 3rem;
-    left: 10rem;
-    pointer-events: none;
+    width: 18rem;
+    top: 1.5rem;
+    left: 8.5rem;
+    filter: drop-shadow(1px 1px 4px rgba(0, 0, 0, 60%));
+    transition: scale 0.3s ease, z-index 0.3s ease;
 }
 
-.coin { 
+.image2:hover {
+    scale: 1.02;
+    z-index: 3;
+}
+
+.paper-clip {
     position: absolute;
-    width: 8rem;
-    top: 32rem;
-    left: 24rem;
-    filter: drop-shadow(4px -2px 1.5px rgba(0, 0, 0, 60%));
-        transition:
-            scale 0.4s ease,
-            z-index 0s 0.2s,
-            filter 0.25s ease;
+    z-index: 4;
+    width: 4rem;
+    top: 0.9rem;
+    left: 19rem;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 70%));
+    transition: scale 0.2s ease;
 }
 
-p { 
-    color: rgba(0, 0, 0, 0.643);
-    font-size: 0.9rem;
-    text-transform: uppercase;
+.image2:hover ~ .paper-clip {
+    scale: 1.03;
 }
 
-.nn { 
-    position: absolute;
-    top: 3rem;
-    left: 4rem;
-    text-transform: none;
-}
-
-.buk { 
-    position: absolute;
-    top: 4.5rem;
-    left: 7rem;
-}
-
-.klmy { 
-    position: absolute;
-    top: 8rem;
-    left: 3rem;
-}
-
-.fswd { 
-    position: absolute;
-    top: 9rem;
-    left: 13rem;
-}
-
-.email { 
-    position: absolute;
-    top: 13rem;
-    left: 8rem;
-    text-transform: none;
-}
-
-.me { 
+.me {
     position: absolute;
     width: 11rem;
     z-index: 1;
@@ -163,54 +131,8 @@ p {
         filter 0.5s ease;
 }
 
-.image2 { 
-    width: 18rem;
-    position: absolute;
-    top: 1.5rem;
-    left: 8.5rem;
-    filter: drop-shadow(1px 1px 4px rgba(0, 0, 0, 60%));
-    transition:
-        scale 0.3s ease;
-        z-index: 0.3 ease;
-}
-
-.image2:hover { 
-    scale: 1.02;
-    z-index: 3;
-}
-
-.paper-clip { 
-    position: absolute;
-    z-index: 4;
-    width: 4rem;
-    top: 0.9rem;
-    left: 19rem;
-    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 70%));
-    transition: scale 0.2s ease;
-}
-
-.image2:hover ~.paper-clip { 
-    scale: 1.03;
-}
-
-.sen { 
-    top: 26rem;
-    left: 3rem;
-    position: absolute;
-    width: 4rem;
-    filter: drop-shadow(4px -2px 1.5px rgba(0, 0, 0, 60%));
-        transition:
-            scale 0.4s ease,
-            z-index 0s 0.2s;
-}
-
-.face-card:hover ~.sen { 
-    scale: 0.95;
-}
-
-.second-screen { 
-    min-height: 100vh;
-    background-color: #FDF9EA;
+.me:hover {
+    animation-play-state: paused;
 }
 
 @keyframes sway-photo {
@@ -218,30 +140,49 @@ p {
     50%      { rotate: 2deg; }
 }
 
-.me:hover { 
-    animation-play-state: paused;
-}
+
+/* --- LANDING PAGE: BUSINESS CARD --- */
 
 .face-card {
     position: relative;
+    top: 23rem;
+    left: 4rem;
+    rotate: 3deg;
+    width: fit-content;
     transition: scale 0.3s ease;
 }
 
-.face-card .card {
-    transition: box-shadow 0.3s ease;
+.face-card:hover {
+    scale: 1.01;
+    z-index: 3;
 }
 
-.face-card:hover {
-    animation-play-state: paused;
-    scale: 1.01;
-    z-index: 3;  
+.card {
+    display: block;
+    width: 27rem;
+    box-shadow: -1px 3px 5px rgba(0, 0, 0, 30%);
+    transition: box-shadow 0.3s ease;
 }
 
 .face-card:hover .card {
     box-shadow: -6px 6px 15px rgba(0, 0, 0, 0.30);
 }
 
+
+.nn    { position: absolute; top: 3rem;   left: 4rem;  text-transform: none; }
+.buk   { position: absolute; top: 4.5rem; left: 7rem; }
+.klmy  { position: absolute; top: 8rem;   left: 3rem; }
+.fswd  { position: absolute; top: 9rem;   left: 13rem; }
+.email { position: absolute; top: 13rem;  left: 8rem;  text-transform: none; }
+
+
 .star {
+    position: absolute;
+    width: 20rem;
+    z-index: 0;
+    bottom: 3rem;
+    left: 10rem;
+    pointer-events: none;
     transition:
         rotate 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
         scale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -252,97 +193,183 @@ p {
     scale: 1.08;
 }
 
-.face-card:hover ~.coin { 
+.sen {
+    position: absolute;
+    width: 4rem;
+    top: 26rem;
+    left: 3rem;
+    filter: drop-shadow(4px -2px 1.5px rgba(0, 0, 0, 60%));
+    transition:
+        scale 0.4s ease,
+        z-index 0s 0.2s;
+}
+
+.face-card:hover ~ .sen {
+    scale: 0.95;
+}
+
+.coin {
+    position: absolute;
+    width: 8rem;
+    top: 32rem;
+    left: 24rem;
+    filter: drop-shadow(4px -2px 1.5px rgba(0, 0, 0, 60%));
+    transition:
+        scale 0.4s ease,
+        z-index 0s 0.2s,
+        filter 0.25s ease;
+}
+
+.face-card:hover ~ .coin {
     scale: 0.97;
     z-index: 1;
-    filter: drop-shadow(2px 0px 1px rgba(0, 0, 0,40%));
+    filter: drop-shadow(2px 0px 1px rgba(0, 0, 0, 40%));
 }
 
-.projects { 
-    font-size: 0.8rem;
-    position: absolute;
-    right: -9rem;
-    top: 17rem;
+
+/* --- PROJECTS SEC: LAYOUT --- */
+
+.second-screen {
+    min-height: 100vh;
+    background-color: #FDF9EA;
+    display: flex;
+    flex-direction: column;
 }
 
-.about { 
-    font-size: 0.8rem;
-    position: absolute;
-    right: -12rem;
-    top: 19rem;
-}
-
-.contact { 
-    font-size: 0.8rem;
-    position: absolute;
-    right: -6.5rem;
-    top: 21rem;
-}
-
-a h1 { 
-    color: rgba(0, 0, 0, 0.739);
-    transition: color 0.2s ease;
-
-}
-
-a h1:hover { 
-    color: rgb(109, 1, 1);
-}
-
-.projs { 
+.projs {
     font-size: 0.8rem;
     padding-left: 5rem;
     padding-top: 3rem;
-    color: rgba(0, 0, 0, 0.739);
+    color: black;
 }
 
-.pro-desc { 
+.pro-desc {
     font-size: 0.8rem;
     padding-left: 6.8rem;
     padding-top: 0.8rem;
-    color: rgba(0, 0, 0, 0.739);
+    color: black;
     max-width: 50ch;
 }
 
-.djs-front { 
-    height: 35rem;
-    width: 25rem;
-    background-color: #13309A;
-    border-radius: 10px;
-}
-
-.projects-sec { 
+.projects-sec {
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.proj-count { 
-    color: white;
+.projects-content {
+    perspective: 1500px;
+    scale: 0.85;
+    filter:
+    drop-shadow(0 1px 1px rgba(40, 30, 10, 0.18))
+    drop-shadow(0 14px 22px rgba(40, 30, 10, 0.20));
+}
+
+.flip {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.projects-content:hover .flip {
+    transform: rotateY(180deg);
+}
+
+.djs-front,
+.djs-back {
+    grid-area: 1 / 1;
+    width: 25rem;
+    height: 35rem;
+    background-color: white;
+    border-radius: 10px;
+    color: black;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    --tooth: 16px; 
+    border-radius: 0;  
+
+    -webkit-mask:
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg)
+            top / var(--tooth) 51% repeat-x,
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+            bottom / var(--tooth) 51% repeat-x;
+    mask:
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg)
+        top / var(--tooth) 51% repeat-x,
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+        bottom / var(--tooth) 51% repeat-x;
+}
+
+.djs-back {
+    transform: rotateY(180deg);
+}
+
+/* --- PROJECTS SEC: CARD-FRONT --- */
+
+.proj-count,
+.djs-date {
     font-size: 0.8rem;
     text-align: right;
+    padding-right: 1.5rem;
+}
+
+.proj-count {
     padding-top: 1rem;
-    padding-right: 1.5rem;
 }
 
-.djs-date { 
-    color: white;
-    font-size: 0.8rem;
-    text-align: right;
-    padding-right: 1.5rem;
-}
-
-.line { 
+.line {
     border-top: 1px dotted white;
     margin-top: 0.5rem;
     margin-left: 1.4rem;
     width: 22rem;
 }
 
-.proj-desc { 
-    color: white;
+.proj-desc {
     font-size: 0.8rem;
     margin-top: 0.5rem;
     margin-left: 1.3rem;
     max-width: 40ch;
+}
+
+.djs-title {
+    font-size: 1.2rem;
+    max-width: 15ch;
+    margin-left: 1.3rem;
+    margin-top: 23rem;
+}
+
+.view {
+    font-size: 0.8rem;
+    margin-left: 1.3rem;
+    margin-top: 0.5rem;
+    text-decoration: underline;
+}
+
+
+/* --- PROJECTS SEC: CARD-BACK --- */
+
+.ov,
+.djs-results {
+    font-size: 1rem;
+    padding-left: 1rem;
+}
+
+.ov          { padding-top: 0.7rem; }
+.djs-results { padding-top: 1rem; }
+
+.djs-ov,
+.djs-ov2 {
+    font-size: 0.7rem;
+    padding-left: 1rem;
+}
+
+.djs-ov {
+    max-width: 60ch;
+    padding-top: 0.3rem;
+}
+
+.djs-ov2 {
+    padding-top: 1rem;
 }
