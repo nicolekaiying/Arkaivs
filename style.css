@@ -16,7 +16,7 @@ html {
 }
 
 body {
-    background-color: #FDF9EA;
+    background-color: #F6F0E1;
 }
 
 a {
@@ -231,7 +231,7 @@ a h1:hover {
 
 .second-screen {
     min-height: 100vh;
-    background-color: #FDF9EA;
+    background-color: #F6F0E1;
     display: flex;
     flex-direction: column;
 }
@@ -240,136 +240,138 @@ a h1:hover {
     font-size: 0.8rem;
     padding-left: 5rem;
     padding-top: 3rem;
-    color: black;
+    color: rgb(72, 72, 72);
 }
 
 .pro-desc {
     font-size: 0.8rem;
     padding-left: 6.8rem;
     padding-top: 0.8rem;
-    color: black;
+    color: rgb(72, 72, 72);
     max-width: 50ch;
 }
 
-.projects-sec {
+.projects-sec { 
     flex: 1;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start; 
+    align-items: flex-end;         
+    padding: 5rem 0rem 5rem 6rem; 
+    gap: 6rem;
+}
+
+
+/* ---  SHELF --- */
+
+.shelf { 
+    width: 40rem;
+    color: blueviolet;
+}
+
+.books { 
+    display: flex;
+    align-items: end;
+    gap: 5px;
+    padding: 0 1.25rem;
+}
+
+.plank {
+    height: 1rem;
+    background-color: #CDB277;
+    border-radius: 2px;
+    box-shadow: 0 5px 10px rgba(40, 30, 10, 0.18);
+}
+
+/* --- BOOK ---  */
+
+.book { 
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
+
+    border-radius: 3px 3px 0 0;
+    box-shadow:
+        inset -6px 0 10px rgba(0, 0, 0, 0.10),
+        0 2px 6px rgba(40, 30, 10, 0.18);
+
+    transition: translate 0.3s ease;
 }
 
-.projects-content {
-    perspective: 1500px;
-    scale: 0.85;
-    filter:
-    drop-shadow(0 1px 1px rgba(40, 30, 10, 0.18))
-    drop-shadow(0 14px 22px rgba(40, 30, 10, 0.20));
+.b1 { 
+    width: 4rem;
+    height: 30rem;
+    background-color: #1F2A44;
+    color: #F6F0E1;
 }
 
-.flip {
-    display: grid;
-    transform-style: preserve-3d;
-    transition: transform 0.8s ease;
-}
-
-.projects-content:hover .flip {
-    transform: rotateY(180deg);
-}
-
-.djs-front,
-.djs-back {
-    grid-area: 1 / 1;
-    width: 25rem;
-    height: 35rem;
-    background-color: white;
-    border-radius: 10px;
-    color: black;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-
-    --tooth: 16px; 
-    border-radius: 0;  
-
-    -webkit-mask:
-        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg)
-            top / var(--tooth) 51% repeat-x,
-        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
-            bottom / var(--tooth) 51% repeat-x;
-    mask:
-        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg)
-        top / var(--tooth) 51% repeat-x,
-        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
-        bottom / var(--tooth) 51% repeat-x;
-}
-
-.djs-back {
-    transform: rotateY(180deg);
-}
-
-/* --- PROJECTS SEC: CARD-FRONT --- */
-
-.proj-count,
-.djs-date {
+.book-num { 
+    width: 100%;
+    padding: 1rem 0;
     font-size: 0.8rem;
-    text-align: right;
-    padding-right: 1.5rem;
+    border-bottom: 3px double #f6f0e173;
 }
 
-.proj-count {
-    padding-top: 1rem;
+.book-title { 
+    writing-mode: vertical-lr;
 }
 
-.line {
-    border-top: 1px dotted white;
-    margin-top: 0.5rem;
-    margin-left: 1.4rem;
-    width: 22rem;
-}
-
-.proj-desc {
+.book-year { 
+    width: 100%;
+    padding: 1rem 0;
     font-size: 0.8rem;
-    margin-top: 0.5rem;
-    margin-left: 1.3rem;
-    max-width: 40ch;
+    border-top: 3px double #f6f0e173;
 }
 
-.djs-title {
-    font-size: 1.2rem;
-    max-width: 15ch;
-    margin-left: 1.3rem;
-    margin-top: 23rem;
+.b1:hover { 
+    translate: 0 -2.5rem;
 }
 
-.view {
+/* --- BOOK INFO --- */
+
+.book-info { 
+    width: 32rem;
+    align-self: center;
+}
+
+.info-top { 
+    display: flex;
+    justify-content: space-between;
     font-size: 0.8rem;
-    margin-left: 1.3rem;
-    margin-top: 0.5rem;
-    text-decoration: underline;
 }
 
-
-/* --- PROJECTS SEC: CARD-BACK --- */
-
-.ov,
-.djs-results {
-    font-size: 1rem;
-    padding-left: 1rem;
+.info-line { 
+    width: 100%;
+    border-top: 2px dotted #2A2620;
+    margin: 0.8rem 0 1.5rem 0;
 }
 
-.ov          { padding-top: 0.7rem; }
-.djs-results { padding-top: 1rem; }
-
-.djs-ov,
-.djs-ov2 {
-    font-size: 0.7rem;
-    padding-left: 1rem;
+#info-title { 
+    font-size: 2.8rem;
+    line-height: 1;
+    color: #2A2620;
 }
 
-.djs-ov {
-    max-width: 60ch;
-    padding-top: 0.3rem;
+#info-tags, #info-text { 
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    text-transform: none;
 }
 
-.djs-ov2 {
-    padding-top: 1rem;
+#info-text { 
+    line-height: 1.8;
+}
+
+#info-link { 
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    text-underline-offset: 4px;
+    text-transform: uppercase;
+    
 }

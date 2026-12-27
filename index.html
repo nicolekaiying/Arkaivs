@@ -56,35 +56,40 @@
         <h1 class="pro-desc">These curated projects are intended to showcase the breadth of my computer science skills.</h1>
 
         <div class="projects-sec">
-            <div class="projects-content">
-                <div class="flip">
-                    <div class="djs-front">
-                        <h3 class="proj-count">PROJECT 01/03</h3>
-                        <h3 class="djs-date">JUL. 2026</h3>
-                        <div class="line"></div>
-                        <h3 class="proj-desc">[distributed systems] [fault-tolerance] [backend infrastructure]</h3>
-                        <h3 class="djs-title">Distributed Job Scheduler</h3>
-                        <h3 class="view">view</h3>
-                        
-                    </div>
+            
+            <div class="shelf">
 
-                    <div class="djs-back">
-                        <h3 class="ov">overview</h3>
-                        <h3 class="djs-ov">Job queues usually lean on a message broker and a consensus library to survive crashes. I wanted to 
-                            understand what those tools hide, so I built a scheduler without either: three coordinators elect a 
-                            leader over plain TCP sockets, and the leader hands out jobs from a shared PostgreSQL queue. Kill the 
-                            leader mid-run and the survivors elect a new one, orphaned jobs go back in the queue, and workers carry 
-                            on without a restart.</h3>
+                <div class="books">
 
-                        <h3 class="djs-ov2">
-                            I built it solo, from the election protocol to the Docker cluster, then benchmarked it with repeated runs and crash 
-                            tests, keeping only the numbers that reproduced.
-                        </h3>
+                    <button class="book b1"
+                        data-num="01"
+                        data-date="JUL. 2026"
+                        data-title="Distributed Job Scheduler"
+                        data-tags="[distributed systems] [fault-tolerance] [backend infrastructure]"
+                        data-text="Job queues usually lean on ... shared PostgreSQL queue.">
+                        <span class="book-num">VOL01</span>
+                        <span class="book-title">Distributed Job Scheduler</span>
+                        <span class="book-year">2026</span>
+                    </button>
 
-                        <h3 class="djs-results">results</h3>
-                    </div>
                 </div>
+
+                <div class="plank"></div>
+
             </div>
+
+            <div class="book-info">
+                <div class="info-top">
+                    <span id="info-num">PROJECT 01 / 03</span>
+                    <span id="info-date">JUL. 2026</span>
+                </div>
+                <div class="info-line"></div>
+                <h2 id="info-title">Distributed Job Scheduler</h2>
+                <p id="info-tags">[distributed systems] [fault-tolerance] [backend infrastructure]</p>
+                <p id="info-text">Job queues usually lean on a message broker and a consensus library to survive crashes. I wanted to understand what those tools hide, so I built a scheduler without either: three coordinators elect a leader over plain TCP sockets, and the leader hands out jobs from a shared PostgreSQL queue.</p>
+                <a id="info-link" href="#">View project →</a>
+            </div>
+
         </div>
     </section>
 
